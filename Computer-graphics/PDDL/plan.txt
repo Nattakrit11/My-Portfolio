@@ -1,0 +1,135 @@
+  (action dash-through-crowd
+    parameters (lupin backdoor lobby)
+    precondition
+      (and
+        (at lupin backdoor)
+        (connected backdoor lobby)
+        (is-crowded lobby)
+        (not
+          (has-guard lobby)
+        )
+        (stamina-ready lupin)
+      )
+    effect
+      (and
+        (at lupin lobby)
+        (not
+          (at lupin backdoor)
+        )
+        (not
+          (stamina-ready lupin)
+        )
+      )
+  )
+
+  (:action sneak
+    :parameters (lupin lobby vault)
+    :precondition
+      (and
+        (at lupin lobby)
+        (connected lobby vault)
+        (not
+          (is-crowded vault)
+        )
+        (not
+          (has-guard vault)
+        )
+      )
+    :effect
+      (and
+        (at lupin vault)
+        (not
+          (at lupin lobby)
+        )
+      )
+  )
+
+  (:action steal-treasure
+    :parameters (lupin diamond vault)
+    :precondition
+      (and
+        (at lupin vault)
+        (treasure-at diamond vault)
+      )
+    :effect
+      (and
+        (holding lupin diamond)
+        (not
+          (treasure-at diamond vault)
+        )
+      )
+  )
+
+  (:action rest
+    :parameters (lupin vault)
+    :precondition
+      (and
+        (at lupin vault)
+        (not
+          (stamina-ready lupin)
+        )
+        (not
+          (has-guard vault)
+        )
+      )
+    :effect
+      (stamina-ready lupin)
+  )
+
+  (:action dash-through-crowd
+    :parameters (lupin vault lobby)
+    :precondition
+      (and
+        (at lupin vault)
+        (connected vault lobby)
+        (is-crowded lobby)
+        (not
+          (has-guard lobby)
+        )
+        (stamina-ready lupin)
+      )
+    :effect
+      (and
+        (at lupin lobby)
+        (not
+          (at lupin vault)
+        )
+        (not
+          (stamina-ready lupin)
+        )
+      )
+  )
+
+  (:action sneak
+    :parameters (lupin lobby backdoor)
+    :precondition
+      (and
+        (at lupin lobby)
+        (connected lobby backdoor)
+        (not
+          (is-crowded backdoor)
+        )
+        (not
+          (has-guard backdoor)
+        )
+      )
+    :effect
+      (and
+        (at lupin backdoor)
+        (not
+          (at lupin lobby)
+        )
+      )
+  )
+
+  (:action escape-building
+    :parameters (lupin backdoor diamond)
+    :precondition
+      (and
+        (at lupin backdoor)
+        (is-exit backdoor)
+        (holding lupin diamond)
+      )
+    :effect
+      (escaped lupin)
+  )
